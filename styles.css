@@ -1,0 +1,141 @@
+@font-face {
+  font-family: 'Montserrat';
+  src: url('fonts/montserrat.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* One place to control the top separation height */
+:root{
+  --topbar-height: 36px;
+  --nav-height: 60px; /* adjust if you change nav padding */
+}
+
+html, body{
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Top separation bar */
+.header-top {
+  background-color: rgb(0, 0, 0);
+  width: 100%;
+  height: var(--topbar-height);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;              /* full screen */
+  overflow: hidden;
+  background: #000;           /* prevents white flashes while loading */
+  padding-top: calc(var(--topbar-height) + var(--nav-height));
+  box-sizing: border-box;
+}
+
+/* Shadowy/vignette borders over the video */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0,0,0,0) 60%,
+    rgba(0,0,0,0.55) 100%
+  );
+}
+
+/* Background video */
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+
+  /* optional: sometimes helps smoothness */
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Overlay content */
+.hero-overlay {
+  position: relative;
+  z-index: 3; /* above vignette layer */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Button styling */
+.hero-button {
+  padding: 14px 32px;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: 1px solid white;
+  cursor: pointer;
+}
+
+.hero-button:hover {
+  background: white;
+  color: black;
+}
+
+/* Transparent navbar that sits inside the hero area (below header-top) */
+.navbar {
+  position: fixed;
+  top: var(--topbar-height); /* start under the separation bar */
+  left: 0;
+  width: 100%;
+  z-index: 10;               /* above video + vignette + overlay */
+  background: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: flex-end; /* no logo; keep links on the right */
+  align-items: center;
+}
+
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+.navbar.scrolled {
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  backdrop-filter: blur(6px);
+}
